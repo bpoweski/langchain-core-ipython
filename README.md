@@ -62,15 +62,23 @@ doc = Document(
 doc
 ```
 
-### Custom Viewer Height
+### Customization Options
 
-You can customize the default viewer height for document lists:
+You can customize the default viewer behavior:
 
 ```python
 from langchain_core_ipython import register_document_display
 
-register_document_display(list_viewer_height=600)
+register_document_display(
+    list_viewer_height=600,
+    metadata_expanded=True
+)
 ```
+
+Parameters:
+
+- `list_viewer_height` (int, default=400): Height of the document content area in pixels
+- `metadata_expanded` (bool, default=False): Whether metadata sections are expanded by default
 
 ### Direct Viewer Usage
 
@@ -82,9 +90,9 @@ from IPython.display import display
 
 documents = [...]
 
-display(DocumentListDisplay(documents, height=500))
+display(DocumentListDisplay(documents, height=500, metadata_expanded=True))
 
-viewer = DocumentViewer(documents, height=300)
+viewer = DocumentViewer(documents, height=300, metadata_expanded=False)
 viewer.show()
 ```
 

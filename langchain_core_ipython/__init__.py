@@ -13,9 +13,9 @@ __all__ = [
 ]
 
 
-def register_document_display(list_viewer_height: int = 400):
+def register_document_display(list_viewer_height: int = 400, metadata_expanded: bool = False):
     def _document_repr_html_(self):
-        return DocumentDisplay(self)._repr_html_()
+        return DocumentDisplay(self, metadata_expanded=metadata_expanded)._repr_html_()
 
     Document._repr_html_ = _document_repr_html_
 
@@ -29,7 +29,7 @@ def register_document_display(list_viewer_height: int = 400):
             def custom_display_hook(obj, include=None, exclude=None):
                 if isinstance(obj, list) and len(obj) > 0 and all(isinstance(doc, Document) for doc in obj):
                     from IPython.display import display
-                    display(DocumentListDisplay(obj, height=list_viewer_height))
+                    display(DocumentListDisplay(obj, height=list_viewer_height, metadata_expanded=metadata_expanded))
                     return ({}, {})
                 return original_display_hook(obj, include=include, exclude=exclude)
 

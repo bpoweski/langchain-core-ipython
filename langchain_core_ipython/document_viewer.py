@@ -7,19 +7,21 @@ from .document_display import DocumentDisplay
 
 
 class DocumentListDisplay:
-    def __init__(self, documents: List[Document], height: int = 400):
+    def __init__(self, documents: List[Document], height: int = 400, metadata_expanded: bool = False):
         self.documents = documents
         self.height = height
+        self.metadata_expanded = metadata_expanded
 
     def _ipython_display_(self):
-        viewer = DocumentViewer(self.documents, height=self.height)
+        viewer = DocumentViewer(self.documents, height=self.height, metadata_expanded=self.metadata_expanded)
         viewer.show()
 
 
 class DocumentViewer:
-    def __init__(self, documents: List[Document], height: int = 400):
+    def __init__(self, documents: List[Document], height: int = 400, metadata_expanded: bool = False):
         self.documents = documents
         self.height = height
+        self.metadata_expanded = metadata_expanded
         self.current_index = 0
 
         self.output = widgets.Output()
@@ -126,7 +128,7 @@ class DocumentViewer:
 
         with self.output:
             clear_output(wait=True)
-            display(DocumentDisplay(self.documents[self.current_index], max_content_height=self.height))
+            display(DocumentDisplay(self.documents[self.current_index], max_content_height=self.height, metadata_expanded=self.metadata_expanded))
 
     def show(self):
         display(self.container)

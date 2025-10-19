@@ -3,9 +3,10 @@ from langchain_core.documents import Document
 
 
 class DocumentDisplay:
-    def __init__(self, document: Document, max_content_height: int = 400):
+    def __init__(self, document: Document, max_content_height: int = 400, metadata_expanded: bool = False):
         self.document = document
         self.max_content_height = max_content_height
+        self.metadata_expanded = metadata_expanded
 
     def _repr_html_(self):
         doc = self.document
@@ -64,8 +65,9 @@ class DocumentDisplay:
         metadata_html = ''
         if metadata_items:
             metadata_count = len(metadata_items)
+            open_attr = ' open' if self.metadata_expanded else ''
             metadata_html = f'''
-            <details style="
+            <details{open_attr} style="
                 margin-bottom: 12px;
                 padding: 10px;
                 background-color: var(--jp-layout-color1, #f8f8f8);
