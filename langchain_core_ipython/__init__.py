@@ -3,7 +3,7 @@ from typing import List
 
 from .document_display import DocumentDisplay
 from .document_viewer import DocumentListDisplay, DocumentViewer
-from .trace_viewer import NotebookRenderHandler, WidgetRenderHandler
+from .trace_viewer import NotebookRenderHandler
 from .trace_recorder import (
     BaseEventHandler,
     TraceRecorder,
@@ -28,7 +28,6 @@ __all__ = [
     "DocumentViewer",
     "DocumentListDisplay",
     "NotebookRenderHandler",
-    "WidgetRenderHandler",
     "BaseEventHandler",
     "TraceRecorder",
     "Trace",
