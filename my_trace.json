@@ -1,0 +1,1064 @@
+{
+  "a32561a3-7ad3-4ae2-93c9-71fedf6dc512": {
+    "events": [
+      {
+        "timestamp": 1762094399.855901,
+        "event": {
+          "run_id": "a32561a3-7ad3-4ae2-93c9-71fedf6dc512",
+          "parent_run_id": null,
+          "tags": [],
+          "kwargs": {
+            "name": "RunnableSequence"
+          },
+          "inputs": "the sun",
+          "serialized": null,
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094399.8563561,
+        "event": {
+          "run_id": "2b6ddcb8-f8ce-45a4-9356-368647703242",
+          "parent_run_id": "a32561a3-7ad3-4ae2-93c9-71fedf6dc512",
+          "tags": [
+            "seq:step:1"
+          ],
+          "kwargs": {
+            "name": "RunnableParallel<topic>"
+          },
+          "inputs": "the sun",
+          "serialized": null,
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094399.856715,
+        "event": {
+          "run_id": "32b79c61-2b63-479f-b52a-af7d6e1e2c03",
+          "parent_run_id": "2b6ddcb8-f8ce-45a4-9356-368647703242",
+          "tags": [
+            "map:key:topic"
+          ],
+          "kwargs": {
+            "run_type": null,
+            "name": "RunnablePassthrough"
+          },
+          "inputs": "the sun",
+          "serialized": null,
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094399.856967,
+        "event": {
+          "run_id": "32b79c61-2b63-479f-b52a-af7d6e1e2c03",
+          "parent_run_id": "2b6ddcb8-f8ce-45a4-9356-368647703242",
+          "tags": [
+            "map:key:topic"
+          ],
+          "kwargs": {},
+          "outputs": "the sun"
+        },
+        "event_type": "ChainEndEvent"
+      },
+      {
+        "timestamp": 1762094399.857388,
+        "event": {
+          "run_id": "2b6ddcb8-f8ce-45a4-9356-368647703242",
+          "parent_run_id": "a32561a3-7ad3-4ae2-93c9-71fedf6dc512",
+          "tags": [
+            "seq:step:1"
+          ],
+          "kwargs": {},
+          "outputs": {
+            "topic": "the sun"
+          }
+        },
+        "event_type": "ChainEndEvent"
+      },
+      {
+        "timestamp": 1762094399.857912,
+        "event": {
+          "run_id": "f2a576ed-6c2d-488f-8054-02c76a1a8e27",
+          "parent_run_id": "a32561a3-7ad3-4ae2-93c9-71fedf6dc512",
+          "tags": [
+            "seq:step:2"
+          ],
+          "kwargs": {
+            "run_type": "prompt",
+            "name": "ChatPromptTemplate"
+          },
+          "inputs": {
+            "topic": "the sun"
+          },
+          "serialized": {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "prompts",
+              "chat",
+              "ChatPromptTemplate"
+            ],
+            "kwargs": {
+              "input_variables": [
+                "topic"
+              ],
+              "messages": [
+                {
+                  "lc": 1,
+                  "type": "constructor",
+                  "id": [
+                    "langchain",
+                    "prompts",
+                    "chat",
+                    "SystemMessagePromptTemplate"
+                  ],
+                  "kwargs": {
+                    "prompt": {
+                      "lc": 1,
+                      "type": "constructor",
+                      "id": [
+                        "langchain",
+                        "prompts",
+                        "prompt",
+                        "PromptTemplate"
+                      ],
+                      "kwargs": {
+                        "input_variables": [],
+                        "template": "You are a helpful assistant. Be brief.",
+                        "template_format": "f-string"
+                      },
+                      "name": "PromptTemplate"
+                    }
+                  }
+                },
+                {
+                  "lc": 1,
+                  "type": "constructor",
+                  "id": [
+                    "langchain",
+                    "prompts",
+                    "chat",
+                    "HumanMessagePromptTemplate"
+                  ],
+                  "kwargs": {
+                    "prompt": {
+                      "lc": 1,
+                      "type": "constructor",
+                      "id": [
+                        "langchain",
+                        "prompts",
+                        "prompt",
+                        "PromptTemplate"
+                      ],
+                      "kwargs": {
+                        "input_variables": [
+                          "topic"
+                        ],
+                        "template": "Tell me a fact about {topic}",
+                        "template_format": "f-string"
+                      },
+                      "name": "PromptTemplate"
+                    }
+                  }
+                }
+              ]
+            },
+            "name": "ChatPromptTemplate"
+          },
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094399.858356,
+        "event": {
+          "run_id": "f2a576ed-6c2d-488f-8054-02c76a1a8e27",
+          "parent_run_id": "a32561a3-7ad3-4ae2-93c9-71fedf6dc512",
+          "tags": [
+            "seq:step:2"
+          ],
+          "kwargs": {},
+          "outputs": {
+            "messages": [
+              {
+                "content": "You are a helpful assistant. Be brief.",
+                "additional_kwargs": {},
+                "response_metadata": {},
+                "type": "system",
+                "name": null,
+                "id": null
+              },
+              {
+                "content": "Tell me a fact about the sun",
+                "additional_kwargs": {},
+                "response_metadata": {},
+                "type": "human",
+                "name": null,
+                "id": null
+              }
+            ]
+          }
+        },
+        "event_type": "ChainEndEvent"
+      },
+      {
+        "timestamp": 1762094399.858794,
+        "event": {
+          "run_id": "269615ba-cc7e-4879-adee-222fdb156f34",
+          "parent_run_id": "a32561a3-7ad3-4ae2-93c9-71fedf6dc512",
+          "tags": [
+            "seq:step:3"
+          ],
+          "kwargs": {
+            "invocation_params": {
+              "_type": "chat-ollama",
+              "stop": null
+            },
+            "options": {
+              "stop": null
+            },
+            "name": null,
+            "batch_size": 1
+          },
+          "inputs": {
+            "prompts": [
+              "System: You are a helpful assistant. Be brief.\nHuman: Tell me a fact about the sun"
+            ]
+          },
+          "serialized": {
+            "lc": 1,
+            "type": "not_implemented",
+            "id": [
+              "langchain_ollama",
+              "chat_models",
+              "ChatOllama"
+            ],
+            "repr": "ChatOllama(model='qwen2.5:7b')",
+            "name": "ChatOllama"
+          },
+          "metadata": {
+            "ls_provider": "ollama",
+            "ls_model_name": "qwen2.5:7b",
+            "ls_model_type": "chat",
+            "ls_temperature": null
+          }
+        },
+        "event_type": "LLMStartEvent"
+      },
+      {
+        "timestamp": 1762094400.6056871,
+        "event": {
+          "run_id": "269615ba-cc7e-4879-adee-222fdb156f34",
+          "parent_run_id": "a32561a3-7ad3-4ae2-93c9-71fedf6dc512",
+          "tags": [
+            "seq:step:3"
+          ],
+          "kwargs": {},
+          "response": {
+            "generations": [
+              [
+                {
+                  "text": "The sun is approximately 93 million miles away from Earth.",
+                  "generation_info": {
+                    "model": "qwen2.5:7b",
+                    "created_at": "2025-11-02T14:40:00.604788Z",
+                    "done": true,
+                    "done_reason": "stop",
+                    "total_duration": 730725916,
+                    "load_duration": 98835583,
+                    "prompt_eval_count": 29,
+                    "prompt_eval_duration": 153833500,
+                    "eval_count": 14,
+                    "eval_duration": 477273459,
+                    "model_name": "qwen2.5:7b",
+                    "model_provider": "ollama"
+                  },
+                  "type": "ChatGeneration",
+                  "message": {
+                    "content": "The sun is approximately 93 million miles away from Earth.",
+                    "additional_kwargs": {},
+                    "response_metadata": {
+                      "model": "qwen2.5:7b",
+                      "created_at": "2025-11-02T14:40:00.604788Z",
+                      "done": true,
+                      "done_reason": "stop",
+                      "total_duration": 730725916,
+                      "load_duration": 98835583,
+                      "prompt_eval_count": 29,
+                      "prompt_eval_duration": 153833500,
+                      "eval_count": 14,
+                      "eval_duration": 477273459,
+                      "model_name": "qwen2.5:7b",
+                      "model_provider": "ollama"
+                    },
+                    "type": "ai",
+                    "name": null,
+                    "id": "lc_run--269615ba-cc7e-4879-adee-222fdb156f34-0"
+                  }
+                }
+              ]
+            ],
+            "llm_output": null,
+            "run": null,
+            "type": "LLMResult"
+          }
+        },
+        "event_type": "LLMEndEvent"
+      },
+      {
+        "timestamp": 1762094400.605984,
+        "event": {
+          "run_id": "a32561a3-7ad3-4ae2-93c9-71fedf6dc512",
+          "parent_run_id": null,
+          "tags": [],
+          "kwargs": {},
+          "outputs": {
+            "content": "The sun is approximately 93 million miles away from Earth.",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "model": "qwen2.5:7b",
+              "created_at": "2025-11-02T14:40:00.604788Z",
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 730725916,
+              "load_duration": 98835583,
+              "prompt_eval_count": 29,
+              "prompt_eval_duration": 153833500,
+              "eval_count": 14,
+              "eval_duration": 477273459,
+              "model_name": "qwen2.5:7b",
+              "model_provider": "ollama"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--269615ba-cc7e-4879-adee-222fdb156f34-0",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 29,
+              "output_tokens": 14,
+              "total_tokens": 43
+            }
+          }
+        },
+        "event_type": "ChainEndEvent"
+      }
+    ],
+    "start_time": 1762094399.855955,
+    "end_time": 1762094402.4841962,
+    "duration": 2.6282413005828857
+  },
+  "4da15f2f-9dd5-4a1e-9ebb-f7a8199fa130": {
+    "events": [
+      {
+        "timestamp": 1762094400.606294,
+        "event": {
+          "run_id": "4da15f2f-9dd5-4a1e-9ebb-f7a8199fa130",
+          "parent_run_id": null,
+          "tags": [],
+          "kwargs": {
+            "name": "RunnableSequence"
+          },
+          "inputs": "the moon",
+          "serialized": null,
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094400.606501,
+        "event": {
+          "run_id": "dfd359ae-6519-42f2-b7f4-b71d76817a7d",
+          "parent_run_id": "4da15f2f-9dd5-4a1e-9ebb-f7a8199fa130",
+          "tags": [
+            "seq:step:1"
+          ],
+          "kwargs": {
+            "name": "RunnableParallel<topic>"
+          },
+          "inputs": "the moon",
+          "serialized": null,
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094400.606718,
+        "event": {
+          "run_id": "ed4f8630-8e1e-4815-a93f-cedcf9ad8a38",
+          "parent_run_id": "dfd359ae-6519-42f2-b7f4-b71d76817a7d",
+          "tags": [
+            "map:key:topic"
+          ],
+          "kwargs": {
+            "run_type": null,
+            "name": "RunnablePassthrough"
+          },
+          "inputs": "the moon",
+          "serialized": null,
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094400.607135,
+        "event": {
+          "run_id": "ed4f8630-8e1e-4815-a93f-cedcf9ad8a38",
+          "parent_run_id": "dfd359ae-6519-42f2-b7f4-b71d76817a7d",
+          "tags": [
+            "map:key:topic"
+          ],
+          "kwargs": {},
+          "outputs": "the moon"
+        },
+        "event_type": "ChainEndEvent"
+      },
+      {
+        "timestamp": 1762094400.6073442,
+        "event": {
+          "run_id": "dfd359ae-6519-42f2-b7f4-b71d76817a7d",
+          "parent_run_id": "4da15f2f-9dd5-4a1e-9ebb-f7a8199fa130",
+          "tags": [
+            "seq:step:1"
+          ],
+          "kwargs": {},
+          "outputs": {
+            "topic": "the moon"
+          }
+        },
+        "event_type": "ChainEndEvent"
+      },
+      {
+        "timestamp": 1762094400.607574,
+        "event": {
+          "run_id": "addc359b-c741-4f36-a91b-9800357dd517",
+          "parent_run_id": "4da15f2f-9dd5-4a1e-9ebb-f7a8199fa130",
+          "tags": [
+            "seq:step:2"
+          ],
+          "kwargs": {
+            "run_type": "prompt",
+            "name": "ChatPromptTemplate"
+          },
+          "inputs": {
+            "topic": "the moon"
+          },
+          "serialized": {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "prompts",
+              "chat",
+              "ChatPromptTemplate"
+            ],
+            "kwargs": {
+              "input_variables": [
+                "topic"
+              ],
+              "messages": [
+                {
+                  "lc": 1,
+                  "type": "constructor",
+                  "id": [
+                    "langchain",
+                    "prompts",
+                    "chat",
+                    "SystemMessagePromptTemplate"
+                  ],
+                  "kwargs": {
+                    "prompt": {
+                      "lc": 1,
+                      "type": "constructor",
+                      "id": [
+                        "langchain",
+                        "prompts",
+                        "prompt",
+                        "PromptTemplate"
+                      ],
+                      "kwargs": {
+                        "input_variables": [],
+                        "template": "You are a helpful assistant. Be brief.",
+                        "template_format": "f-string"
+                      },
+                      "name": "PromptTemplate"
+                    }
+                  }
+                },
+                {
+                  "lc": 1,
+                  "type": "constructor",
+                  "id": [
+                    "langchain",
+                    "prompts",
+                    "chat",
+                    "HumanMessagePromptTemplate"
+                  ],
+                  "kwargs": {
+                    "prompt": {
+                      "lc": 1,
+                      "type": "constructor",
+                      "id": [
+                        "langchain",
+                        "prompts",
+                        "prompt",
+                        "PromptTemplate"
+                      ],
+                      "kwargs": {
+                        "input_variables": [
+                          "topic"
+                        ],
+                        "template": "Tell me a fact about {topic}",
+                        "template_format": "f-string"
+                      },
+                      "name": "PromptTemplate"
+                    }
+                  }
+                }
+              ]
+            },
+            "name": "ChatPromptTemplate"
+          },
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094400.607906,
+        "event": {
+          "run_id": "addc359b-c741-4f36-a91b-9800357dd517",
+          "parent_run_id": "4da15f2f-9dd5-4a1e-9ebb-f7a8199fa130",
+          "tags": [
+            "seq:step:2"
+          ],
+          "kwargs": {},
+          "outputs": {
+            "messages": [
+              {
+                "content": "You are a helpful assistant. Be brief.",
+                "additional_kwargs": {},
+                "response_metadata": {},
+                "type": "system",
+                "name": null,
+                "id": null
+              },
+              {
+                "content": "Tell me a fact about the moon",
+                "additional_kwargs": {},
+                "response_metadata": {},
+                "type": "human",
+                "name": null,
+                "id": null
+              }
+            ]
+          }
+        },
+        "event_type": "ChainEndEvent"
+      },
+      {
+        "timestamp": 1762094400.608187,
+        "event": {
+          "run_id": "d398c5db-f145-4e27-9c68-6725edf95be0",
+          "parent_run_id": "4da15f2f-9dd5-4a1e-9ebb-f7a8199fa130",
+          "tags": [
+            "seq:step:3"
+          ],
+          "kwargs": {
+            "invocation_params": {
+              "_type": "chat-ollama",
+              "stop": null
+            },
+            "options": {
+              "stop": null
+            },
+            "name": null,
+            "batch_size": 1
+          },
+          "inputs": {
+            "prompts": [
+              "System: You are a helpful assistant. Be brief.\nHuman: Tell me a fact about the moon"
+            ]
+          },
+          "serialized": {
+            "lc": 1,
+            "type": "not_implemented",
+            "id": [
+              "langchain_ollama",
+              "chat_models",
+              "ChatOllama"
+            ],
+            "repr": "ChatOllama(model='qwen2.5:7b')",
+            "name": "ChatOllama"
+          },
+          "metadata": {
+            "ls_provider": "ollama",
+            "ls_model_name": "qwen2.5:7b",
+            "ls_model_type": "chat",
+            "ls_temperature": null
+          }
+        },
+        "event_type": "LLMStartEvent"
+      },
+      {
+        "timestamp": 1762094401.688577,
+        "event": {
+          "run_id": "d398c5db-f145-4e27-9c68-6725edf95be0",
+          "parent_run_id": "4da15f2f-9dd5-4a1e-9ebb-f7a8199fa130",
+          "tags": [
+            "seq:step:3"
+          ],
+          "kwargs": {},
+          "response": {
+            "generations": [
+              [
+                {
+                  "text": "The Moon is Earth's only natural satellite and orbits at an average distance of 384,400 kilometers.",
+                  "generation_info": {
+                    "model": "qwen2.5:7b",
+                    "created_at": "2025-11-02T14:40:01.687787Z",
+                    "done": true,
+                    "done_reason": "stop",
+                    "total_duration": 1078592042,
+                    "load_duration": 44649625,
+                    "prompt_eval_count": 29,
+                    "prompt_eval_duration": 117249958,
+                    "eval_count": 26,
+                    "eval_duration": 915946709,
+                    "model_name": "qwen2.5:7b",
+                    "model_provider": "ollama"
+                  },
+                  "type": "ChatGeneration",
+                  "message": {
+                    "content": "The Moon is Earth's only natural satellite and orbits at an average distance of 384,400 kilometers.",
+                    "additional_kwargs": {},
+                    "response_metadata": {
+                      "model": "qwen2.5:7b",
+                      "created_at": "2025-11-02T14:40:01.687787Z",
+                      "done": true,
+                      "done_reason": "stop",
+                      "total_duration": 1078592042,
+                      "load_duration": 44649625,
+                      "prompt_eval_count": 29,
+                      "prompt_eval_duration": 117249958,
+                      "eval_count": 26,
+                      "eval_duration": 915946709,
+                      "model_name": "qwen2.5:7b",
+                      "model_provider": "ollama"
+                    },
+                    "type": "ai",
+                    "name": null,
+                    "id": "lc_run--d398c5db-f145-4e27-9c68-6725edf95be0-0"
+                  }
+                }
+              ]
+            ],
+            "llm_output": null,
+            "run": null,
+            "type": "LLMResult"
+          }
+        },
+        "event_type": "LLMEndEvent"
+      },
+      {
+        "timestamp": 1762094401.688799,
+        "event": {
+          "run_id": "4da15f2f-9dd5-4a1e-9ebb-f7a8199fa130",
+          "parent_run_id": null,
+          "tags": [],
+          "kwargs": {},
+          "outputs": {
+            "content": "The Moon is Earth's only natural satellite and orbits at an average distance of 384,400 kilometers.",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "model": "qwen2.5:7b",
+              "created_at": "2025-11-02T14:40:01.687787Z",
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 1078592042,
+              "load_duration": 44649625,
+              "prompt_eval_count": 29,
+              "prompt_eval_duration": 117249958,
+              "eval_count": 26,
+              "eval_duration": 915946709,
+              "model_name": "qwen2.5:7b",
+              "model_provider": "ollama"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--d398c5db-f145-4e27-9c68-6725edf95be0-0",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 29,
+              "output_tokens": 26,
+              "total_tokens": 55
+            }
+          }
+        },
+        "event_type": "ChainEndEvent"
+      }
+    ],
+    "start_time": 1762094400.606312,
+    "end_time": 1762094402.4841988,
+    "duration": 1.8778867721557617
+  },
+  "60454c50-ef5d-45ce-a7f2-90092b498d55": {
+    "events": [
+      {
+        "timestamp": 1762094400.606317,
+        "event": {
+          "run_id": "60454c50-ef5d-45ce-a7f2-90092b498d55",
+          "parent_run_id": null,
+          "tags": [],
+          "kwargs": {
+            "name": "RunnableSequence"
+          },
+          "inputs": "the earth",
+          "serialized": null,
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094400.6065311,
+        "event": {
+          "run_id": "bec525a3-ac0b-4223-ac45-8feb9998b76f",
+          "parent_run_id": "60454c50-ef5d-45ce-a7f2-90092b498d55",
+          "tags": [
+            "seq:step:1"
+          ],
+          "kwargs": {
+            "name": "RunnableParallel<topic>"
+          },
+          "inputs": "the earth",
+          "serialized": null,
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094400.606733,
+        "event": {
+          "run_id": "bd8ba1eb-a5ae-4509-ab0a-35a4e81bfe04",
+          "parent_run_id": "bec525a3-ac0b-4223-ac45-8feb9998b76f",
+          "tags": [
+            "map:key:topic"
+          ],
+          "kwargs": {
+            "run_type": null,
+            "name": "RunnablePassthrough"
+          },
+          "inputs": "the earth",
+          "serialized": null,
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094400.6071548,
+        "event": {
+          "run_id": "bd8ba1eb-a5ae-4509-ab0a-35a4e81bfe04",
+          "parent_run_id": "bec525a3-ac0b-4223-ac45-8feb9998b76f",
+          "tags": [
+            "map:key:topic"
+          ],
+          "kwargs": {},
+          "outputs": "the earth"
+        },
+        "event_type": "ChainEndEvent"
+      },
+      {
+        "timestamp": 1762094400.607357,
+        "event": {
+          "run_id": "bec525a3-ac0b-4223-ac45-8feb9998b76f",
+          "parent_run_id": "60454c50-ef5d-45ce-a7f2-90092b498d55",
+          "tags": [
+            "seq:step:1"
+          ],
+          "kwargs": {},
+          "outputs": {
+            "topic": "the earth"
+          }
+        },
+        "event_type": "ChainEndEvent"
+      },
+      {
+        "timestamp": 1762094400.607595,
+        "event": {
+          "run_id": "c8765f27-cb51-4bf7-86c9-5e91d58ae4ed",
+          "parent_run_id": "60454c50-ef5d-45ce-a7f2-90092b498d55",
+          "tags": [
+            "seq:step:2"
+          ],
+          "kwargs": {
+            "run_type": "prompt",
+            "name": "ChatPromptTemplate"
+          },
+          "inputs": {
+            "topic": "the earth"
+          },
+          "serialized": {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "prompts",
+              "chat",
+              "ChatPromptTemplate"
+            ],
+            "kwargs": {
+              "input_variables": [
+                "topic"
+              ],
+              "messages": [
+                {
+                  "lc": 1,
+                  "type": "constructor",
+                  "id": [
+                    "langchain",
+                    "prompts",
+                    "chat",
+                    "SystemMessagePromptTemplate"
+                  ],
+                  "kwargs": {
+                    "prompt": {
+                      "lc": 1,
+                      "type": "constructor",
+                      "id": [
+                        "langchain",
+                        "prompts",
+                        "prompt",
+                        "PromptTemplate"
+                      ],
+                      "kwargs": {
+                        "input_variables": [],
+                        "template": "You are a helpful assistant. Be brief.",
+                        "template_format": "f-string"
+                      },
+                      "name": "PromptTemplate"
+                    }
+                  }
+                },
+                {
+                  "lc": 1,
+                  "type": "constructor",
+                  "id": [
+                    "langchain",
+                    "prompts",
+                    "chat",
+                    "HumanMessagePromptTemplate"
+                  ],
+                  "kwargs": {
+                    "prompt": {
+                      "lc": 1,
+                      "type": "constructor",
+                      "id": [
+                        "langchain",
+                        "prompts",
+                        "prompt",
+                        "PromptTemplate"
+                      ],
+                      "kwargs": {
+                        "input_variables": [
+                          "topic"
+                        ],
+                        "template": "Tell me a fact about {topic}",
+                        "template_format": "f-string"
+                      },
+                      "name": "PromptTemplate"
+                    }
+                  }
+                }
+              ]
+            },
+            "name": "ChatPromptTemplate"
+          },
+          "metadata": {}
+        },
+        "event_type": "ChainStartEvent"
+      },
+      {
+        "timestamp": 1762094400.607938,
+        "event": {
+          "run_id": "c8765f27-cb51-4bf7-86c9-5e91d58ae4ed",
+          "parent_run_id": "60454c50-ef5d-45ce-a7f2-90092b498d55",
+          "tags": [
+            "seq:step:2"
+          ],
+          "kwargs": {},
+          "outputs": {
+            "messages": [
+              {
+                "content": "You are a helpful assistant. Be brief.",
+                "additional_kwargs": {},
+                "response_metadata": {},
+                "type": "system",
+                "name": null,
+                "id": null
+              },
+              {
+                "content": "Tell me a fact about the earth",
+                "additional_kwargs": {},
+                "response_metadata": {},
+                "type": "human",
+                "name": null,
+                "id": null
+              }
+            ]
+          }
+        },
+        "event_type": "ChainEndEvent"
+      },
+      {
+        "timestamp": 1762094400.608214,
+        "event": {
+          "run_id": "b9891b8d-9a3d-40be-86e5-0055dafc2f6e",
+          "parent_run_id": "60454c50-ef5d-45ce-a7f2-90092b498d55",
+          "tags": [
+            "seq:step:3"
+          ],
+          "kwargs": {
+            "invocation_params": {
+              "_type": "chat-ollama",
+              "stop": null
+            },
+            "options": {
+              "stop": null
+            },
+            "name": null,
+            "batch_size": 1
+          },
+          "inputs": {
+            "prompts": [
+              "System: You are a helpful assistant. Be brief.\nHuman: Tell me a fact about the earth"
+            ]
+          },
+          "serialized": {
+            "lc": 1,
+            "type": "not_implemented",
+            "id": [
+              "langchain_ollama",
+              "chat_models",
+              "ChatOllama"
+            ],
+            "repr": "ChatOllama(model='qwen2.5:7b')",
+            "name": "ChatOllama"
+          },
+          "metadata": {
+            "ls_provider": "ollama",
+            "ls_model_name": "qwen2.5:7b",
+            "ls_model_type": "chat",
+            "ls_temperature": null
+          }
+        },
+        "event_type": "LLMStartEvent"
+      },
+      {
+        "timestamp": 1762094402.483713,
+        "event": {
+          "run_id": "b9891b8d-9a3d-40be-86e5-0055dafc2f6e",
+          "parent_run_id": "60454c50-ef5d-45ce-a7f2-90092b498d55",
+          "tags": [
+            "seq:step:3"
+          ],
+          "kwargs": {},
+          "response": {
+            "generations": [
+              [
+                {
+                  "text": "The Earth's atmosphere is about 78% nitrogen and 21% oxygen.",
+                  "generation_info": {
+                    "model": "qwen2.5:7b",
+                    "created_at": "2025-11-02T14:40:02.482871Z",
+                    "done": true,
+                    "done_reason": "stop",
+                    "total_duration": 1873046084,
+                    "load_duration": 44255334,
+                    "prompt_eval_count": 29,
+                    "prompt_eval_duration": 116909958,
+                    "eval_count": 19,
+                    "eval_duration": 677557542,
+                    "model_name": "qwen2.5:7b",
+                    "model_provider": "ollama"
+                  },
+                  "type": "ChatGeneration",
+                  "message": {
+                    "content": "The Earth's atmosphere is about 78% nitrogen and 21% oxygen.",
+                    "additional_kwargs": {},
+                    "response_metadata": {
+                      "model": "qwen2.5:7b",
+                      "created_at": "2025-11-02T14:40:02.482871Z",
+                      "done": true,
+                      "done_reason": "stop",
+                      "total_duration": 1873046084,
+                      "load_duration": 44255334,
+                      "prompt_eval_count": 29,
+                      "prompt_eval_duration": 116909958,
+                      "eval_count": 19,
+                      "eval_duration": 677557542,
+                      "model_name": "qwen2.5:7b",
+                      "model_provider": "ollama"
+                    },
+                    "type": "ai",
+                    "name": null,
+                    "id": "lc_run--b9891b8d-9a3d-40be-86e5-0055dafc2f6e-0"
+                  }
+                }
+              ]
+            ],
+            "llm_output": null,
+            "run": null,
+            "type": "LLMResult"
+          }
+        },
+        "event_type": "LLMEndEvent"
+      },
+      {
+        "timestamp": 1762094402.484013,
+        "event": {
+          "run_id": "60454c50-ef5d-45ce-a7f2-90092b498d55",
+          "parent_run_id": null,
+          "tags": [],
+          "kwargs": {},
+          "outputs": {
+            "content": "The Earth's atmosphere is about 78% nitrogen and 21% oxygen.",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "model": "qwen2.5:7b",
+              "created_at": "2025-11-02T14:40:02.482871Z",
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 1873046084,
+              "load_duration": 44255334,
+              "prompt_eval_count": 29,
+              "prompt_eval_duration": 116909958,
+              "eval_count": 19,
+              "eval_duration": 677557542,
+              "model_name": "qwen2.5:7b",
+              "model_provider": "ollama"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--b9891b8d-9a3d-40be-86e5-0055dafc2f6e-0",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 29,
+              "output_tokens": 19,
+              "total_tokens": 48
+            }
+          }
+        },
+        "event_type": "ChainEndEvent"
+      }
+    ],
+    "start_time": 1762094400.606324,
+    "end_time": 1762094402.4841988,
+    "duration": 1.8778748512268066
+  }
+}

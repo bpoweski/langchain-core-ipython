@@ -5,9 +5,10 @@ description = "IPython display integration for LangChain documents"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "langchain-core>=1.0.0a0",
+    "langchain-ollama>=1.0.0",
     "ipython>=8.0.0",
     "ipywidgets>=8.1.7",
+    "langchain>=1.0.3",
 ]
 authors = [
     { name = "Benjamin Poweski", email = "bpoweski@gmail.com" }

@@ -3,12 +3,47 @@ from typing import List
 
 from .document_display import DocumentDisplay
 from .document_viewer import DocumentListDisplay, DocumentViewer
+from .trace_viewer import NotebookRenderHandler, WidgetRenderHandler
+from .trace_recorder import (
+    BaseEventHandler,
+    TraceRecorder,
+    Trace,
+    CallbackEvent,
+    BaseEvent,
+    ChainStartEvent,
+    ChainEndEvent,
+    ChainErrorEvent,
+    LLMStartEvent,
+    LLMEndEvent,
+    LLMErrorEvent,
+    ToolStartEvent,
+    ToolEndEvent,
+    ToolErrorEvent,
+    EventType,
+)
 
 
 __all__ = [
     "DocumentDisplay",
     "DocumentViewer",
     "DocumentListDisplay",
+    "NotebookRenderHandler",
+    "WidgetRenderHandler",
+    "BaseEventHandler",
+    "TraceRecorder",
+    "Trace",
+    "CallbackEvent",
+    "BaseEvent",
+    "ChainStartEvent",
+    "ChainEndEvent",
+    "ChainErrorEvent",
+    "LLMStartEvent",
+    "LLMEndEvent",
+    "LLMErrorEvent",
+    "ToolStartEvent",
+    "ToolEndEvent",
+    "ToolErrorEvent",
+    "EventType",
     "register_document_display",
 ]
 
